@@ -4,7 +4,14 @@ Installed by OpenAI's standalone installer (`home/.chezmoiscripts/run_onchange_a
 
 ## Preferred settings
 
-None yet: everything keeps Codex's defaults. Settings go in `~/.codex/config.toml`.
+For `~/.codex/config.toml`. Anything not listed keeps Codex's default.
+
+| Setting | Value | What it does |
+|---|---|---|
+| `sandbox_mode` | `"workspace-write"` | Writes allowed inside the workspace only. Must be set explicitly for the network setting below to apply |
+| `sandbox_workspace_write.network_access` | `true` | Network access inside the sandbox |
+
+Check the result with `codex doctor`: its sandbox line should read `restricted fs + enabled network`.
 
 ## After updating
 
