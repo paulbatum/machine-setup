@@ -6,20 +6,20 @@ Reproducible dev environment for WSL (Ubuntu), managed with
 
 ## New machine
 
+On a fresh Ubuntu WSL install, run:
+
 ```bash
-git clone <repo-url> ~/vibes/machine-setup
-~/vibes/machine-setup/bootstrap.sh
-exec zsh -l
-gh auth login
+sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin" init --apply --source "$HOME/vibes/machine-setup" paulbatum/machine-setup
 ```
 
-You'll be asked for your git name/email once (stored in `~/.config/chezmoi/chezmoi.toml`, not in this repo).
+It asks for your sudo password, your git name and email (kept in `~/.config/chezmoi/chezmoi.toml`, not in this repo), and a GitHub approval in the browser. Then open a new terminal.
+
+To re-apply after changing this repo: `chezmoi apply`.
 
 ## Layout
 
 | Path | What it does |
 |---|---|
-| `bootstrap.sh` | Installs chezmoi and applies this repo |
 | `home/` | chezmoi source dir (`.chezmoiroot`) — mirrors `~` |
 | `home/dot_config/mise/config.toml` | Global tools: node, pnpm, uv, gh, … |
 | `home/.chezmoiscripts/` | Install scripts; `run_onchange_` ones re-run when their content changes |

@@ -2,6 +2,7 @@
 # One SSH key per machine (never copied between machines), registered with GitHub via gh.
 # Idempotent: safe to re-run with `chezmoi apply`.
 set -euo pipefail
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
 
 key="$HOME/.ssh/id_ed25519"
 title="$(whoami)@$(hostname)"
