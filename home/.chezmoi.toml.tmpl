@@ -1,0 +1,8 @@
+{{- $name := promptStringOnce . "name" "Git user.name" -}}
+{{- $email := promptStringOnce . "email" "Git user.email" -}}
+# Remember where this repo lives so `chezmoi` commands use it.
+sourceDir = {{ .chezmoi.workingTree | quote }}
+
+[data]
+    name = {{ $name | quote }}
+    email = {{ $email | quote }}

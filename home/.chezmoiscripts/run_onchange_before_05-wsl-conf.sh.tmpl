@@ -1,0 +1,17 @@
+{{- if (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+#!/usr/bin/env bash
+# WSL only. Re-runs whenever the config below changes. Takes effect after `wsl --shutdown`.
+set -euo pipefail
+
+desired='[boot]
+systemd=true
+
+[user]
+default={{ .chezmoi.username }}
+'
+
+if [ "$(cat /etc/wsl.conf 2>/dev/null)" != "$(printf '%s' "$desired")" ]; then
+  echo "==> Writing /etc/wsl.conf"
+  printf '%s' "$desired" | sudo tee /etc/wsl.conf >/dev/null
+fi
+{{- end }}

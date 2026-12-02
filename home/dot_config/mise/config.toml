@@ -1,0 +1,10 @@
+# Global tools installed and pinned by mise.
+# Add a CLI:  mise use -g <tool>@<version>   (then `chezmoi re-add ~/.config/mise/config.toml`)
+# Search:     mise registry | grep <name>
+[tools]
+node = "lts"
+pnpm = "latest"
+uv = "latest"
+gh = "latest"
+
+# Python itself is managed by uv (`uv python install`, `uv run`), not mise.
