@@ -31,4 +31,5 @@ You'll be asked for your git name/email once (stored in `~/.config/chezmoi/chezm
 - **Change a dotfile:** `chezmoi edit ~/.bashrc` (or edit in `home/` directly), then `chezmoi apply`.
 - **See pending changes:** `chezmoi diff`.
 - **Machine-local shell bits** (secrets, one-offs): put them in `~/.zshrc.local`, which is not in the repo.
+- **Skills:** `~/.agents/skills` is the `paulbatum/skills` repo, including vendored third-party skills. Update those with `npx skills update -g` (the CLI's lock file is symlinked into that repo), then review and commit there.
 - **Python:** `uv python install 3.13`, `uv init`, `uv run …` — uv owns Python, not mise.
