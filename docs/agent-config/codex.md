@@ -8,7 +8,7 @@ For `~/.codex/config.toml`. Anything not listed keeps Codex's default.
 
 | Setting | Value | What it does |
 |---|---|---|
-| `sandbox_mode` | `"workspace-write"` | Writes allowed inside the workspace only. Must be set explicitly for the network setting below to apply |
+| `sandbox_mode` | `"workspace-write"` | Edits allowed in the project and `/tmp` without asking; elsewhere needs approval. The default in an untrusted folder is `read-only`. Must be set explicitly for the network setting below to apply |
 | `sandbox_workspace_write.network_access` | `true` | Network access inside the sandbox |
 | `features.multi_agent_v2.hide_spawn_agent_metadata` | `false` | Lets Codex choose the model and reasoning effort for subagents instead of always cloning itself. Multi-agent v2 itself is selected per model by Codex's model catalogue, so it needs no enable flag |
 
