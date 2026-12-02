@@ -1,0 +1,18 @@
+# machine-setup
+
+Reproducible setup for this machine: a chezmoi source repo (`.chezmoiroot` → `home/`) plus mise for tools. See `README.md` for the human overview and new-machine steps.
+
+## Making changes
+
+- **CLI tools and runtimes:** `mise use -g <tool>@<version>`, then `chezmoi re-add ~/.config/mise/config.toml`. Check `mise registry | grep <name>` first; use apt only for what mise lacks. Python itself is managed by uv, not mise.
+- **apt packages:** edit `home/.chezmoiscripts/run_onchange_before_10-apt-packages.sh.tmpl`. Applying it needs sudo, which agent shells can't provide: tell the user to run `chezmoi apply` in their own terminal.
+- **Dotfiles:** edit the source under `home/` (`dot_` prefix for leading dots, `.tmpl` suffix for templates, `symlink_` for symlinks), then `chezmoi apply <target>`. Check templates with `chezmoi execute-template < <file>` and pending changes with `chezmoi diff`.
+- **Per-machine differences:** detect the fact in `home/.chezmoi.toml.tmpl` (existing: `isWsl`, `hasGpu`, `gpuNames`), run `chezmoi init` to regenerate config, then branch on it in templates.
+- **Setup scripts:** `home/.chezmoiscripts/`. `run_onchange_` re-runs when the script's content changes; `run_after_` runs on every apply, so keep those idempotent.
+- **Secrets:** never in this repo. Machine-local shell settings go in `~/.zshrc.local`.
+- **Agent instructions:** `~/AGENTS.md` comes from `home/AGENTS.md.tmpl`; each harness's file (`home/dot_claude/CLAUDE.md`, etc.) points to it and holds that harness's model choices.
+- **Skills:** `~/.agents/skills` is a separate repo (`paulbatum/skills`) with its own `AGENTS.md`. This repo only clones it and links skills into `~/.claude/skills`.
+
+`chezmoi status` always lists the `run_after_` scripts; that is expected.
+
+Commit here when done. Do not push unless asked.

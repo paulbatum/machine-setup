@@ -60,6 +60,10 @@ By default, put specs and documentation under `docs/`.
 
 Record durable project knowledge in the repo's docs (linked from AGENTS.md). Use the built-in memory system only for environment-specific notes, such as WSL workarounds, and ask before writing one.
 
+## This machine
+
+This machine's setup is managed by chezmoi from `{{ .chezmoi.workingTree }}`. That covers dotfiles, CLI tools and runtimes, apt packages, global agent instructions and skills. When a task changes any of these (installing a tool, editing `~/.zshrc`, `~/.gitconfig`, this file or other agent config), make the change in that repo by following its `AGENTS.md`, not directly in `~`. Direct edits to managed files are overwritten on the next `chezmoi apply`. Installs that skip the repo are lost on the next machine.
+
 ## Anti-patterns
 
 Avoid writing notes in docs that are likely to become out of date or require constant updates, particularly when they can be readily answered another way. Instead of:
