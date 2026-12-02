@@ -1,8 +1,28 @@
 {{- $name := promptStringOnce . "name" "Git user.name" -}}
 {{- $email := promptStringOnce . "email" "Git user.email" -}}
+
+{{- /* ---- Machine facts (detected; re-run `chezmoi init` to refresh) ---- */ -}}
+{{- $isWsl := .chezmoi.kernel.osrelease | lower | contains "microsoft" -}}
+{{- $gpus := list -}}
+{{- $hasGpu := false -}}
+{{- if and $isWsl (lookPath "powershell.exe") -}}
+{{-   $out := output "powershell.exe" "-NoProfile" "-Command" "(Get-CimInstance Win32_VideoController).Name" | replace "\r" "" | trim -}}
+{{-   range splitList "\n" $out -}}
+{{-     $n := trim . -}}
+{{-     if and $n (not (contains "Microsoft Basic" $n)) -}}
+{{-       $gpus = append $gpus $n -}}
+{{-     end -}}
+{{-   end -}}
+{{-   $hasGpu = gt (len $gpus) 0 -}}
+{{- else -}}
+{{-   $hasGpu = promptBoolOnce . "hasGpu" "Does this machine have a usable GPU for 3D/browser work" -}}
+{{- end -}}
 # Remember where this repo lives so `chezmoi` commands use it.
 sourceDir = {{ .chezmoi.workingTree | quote }}
 
 [data]
     name = {{ $name | quote }}
     email = {{ $email | quote }}
+    isWsl = {{ $isWsl }}
+    hasGpu = {{ $hasGpu }}
+    gpuNames = {{ $gpus | join ", " | quote }}
