@@ -11,6 +11,7 @@ Reproducible setup for this machine: a chezmoi source repo (`.chezmoiroot` → `
 - **Setup scripts:** `home/.chezmoiscripts/`. `run_onchange_` re-runs when the script's content changes; `run_after_` runs on every apply, so keep those idempotent.
 - **Secrets:** never in this repo. Machine-local shell settings go in `~/.zshrc.local`. A gitleaks pre-commit hook (`.githooks/`) and chezmoi's `add.secrets = "error"` block likely secrets; do not bypass them without asking.
 - **Agent instructions:** `~/AGENTS.md` comes from `home/AGENTS.md.tmpl`; each harness's file (`home/dot_claude/CLAUDE.md`, etc.) points to it and holds that harness's model choices.
+- **Agent tool settings** (Claude Code, Codex, pi, omp, agy): not managed by chezmoi, because the tools rewrite their own config files. `docs/agent-config/<tool>.md` lists the settings the user prefers. To apply them: read the tool's current config, check each listed setting still exists and means the same thing (tools rename and drop settings), show the user what would change, then merge only the approved values, keeping everything else. When the user adopts or drops a setting, update that doc.
 - **Skills:** `~/.agents/skills` is a separate repo (`paulbatum/skills`) with its own `AGENTS.md`. This repo only clones it and links skills into `~/.claude/skills`.
 
 `chezmoi status` always lists the `run_after_` scripts; that is expected.

@@ -14,6 +14,8 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin" init --apply --sou
 
 It asks for your sudo password, your git name and email (kept in `~/.config/chezmoi/chezmoi.toml`, not in this repo), and a GitHub approval in the browser. Then open a new terminal.
 
+Then ask an agent to apply the agent tool settings in `docs/agent-config/`. They are applied by hand with your approval, not by chezmoi.
+
 To re-apply after changing this repo: `chezmoi apply`.
 
 ## Layout
