@@ -20,5 +20,5 @@ sudo -v
 chezmoi init --apply --source "$repo_dir"
 
 echo
-echo "Done. Open a new shell (or run: exec bash -l) to pick up PATH changes."
+echo "Done. Open a new shell (or run: exec zsh -l) to pick up PATH changes."
 echo "Then authenticate GitHub:  gh auth login"

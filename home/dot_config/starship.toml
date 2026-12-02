@@ -1,0 +1,11 @@
+# Starship Configuration
+
+# Increase directory scan timeout (default: 30ms)
+scan_timeout = 100
+
+# Increase command execution timeout (default: 500ms)
+command_timeout = 1000
+
+# Disable localip to prevent slow /usr/sbin/ip execution
+[localip]
+disabled = true

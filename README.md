@@ -9,7 +9,7 @@ Reproducible dev environment for WSL (Ubuntu), managed with
 ```bash
 git clone <repo-url> ~/vibes/machine-setup
 ~/vibes/machine-setup/bootstrap.sh
-exec bash -l
+exec zsh -l
 gh auth login
 ```
 
@@ -30,4 +30,5 @@ You'll be asked for your git name/email once (stored in `~/.config/chezmoi/chezm
 - **Add an apt package:** edit `home/.chezmoiscripts/run_onchange_before_10-apt-packages.sh.tmpl`, then `chezmoi apply`.
 - **Change a dotfile:** `chezmoi edit ~/.bashrc` (or edit in `home/` directly), then `chezmoi apply`.
 - **See pending changes:** `chezmoi diff`.
+- **Machine-local shell bits** (secrets, one-offs): put them in `~/.zshrc.local`, which is not in the repo.
 - **Python:** `uv python install 3.13`, `uv init`, `uv run …` — uv owns Python, not mise.

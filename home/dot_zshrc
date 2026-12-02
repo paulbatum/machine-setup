@@ -1,0 +1,40 @@
+# ~/.zshrc — managed by chezmoi (~/vibes/machine-setup). Edit there, then `chezmoi apply`.
+
+# --- PATH ---
+typeset -U path  # dedupe
+path=("$HOME/.local/bin" $path)
+[[ -d "$HOME/bin" ]] && path=("$HOME/bin" $path)
+
+# --- History ---
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=100000
+SAVEHIST=100000
+setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS EXTENDED_HISTORY
+
+# --- Shell behaviour ---
+setopt AUTO_CD INTERACTIVE_COMMENTS
+bindkey -e  # emacs-style line editing (Ctrl-A, Ctrl-E, …)
+bindkey '^[[1;5C' forward-word   # Ctrl-Right
+bindkey '^[[1;5D' backward-word  # Ctrl-Left
+bindkey '^[[H' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^[[3~' delete-char
+
+# --- Completion ---
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'  # case-insensitive
+
+# --- Tools ---
+command -v mise >/dev/null && eval "$(mise activate zsh)"
+command -v starship >/dev/null && eval "$(starship init zsh)"
+
+# --- Plugins (apt: zsh-autosuggestions, zsh-syntax-highlighting) ---
+[[ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && \
+  source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+# syntax highlighting must be sourced last
+[[ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && \
+  source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# --- Machine-local, not in the repo (secrets, one-off tweaks) ---
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"

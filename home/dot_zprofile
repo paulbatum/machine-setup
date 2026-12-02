@@ -1,0 +1,2 @@
+# Login shells: put mise shims on PATH so non-interactive tools find node, gh, etc.
+[[ -d "$HOME/.local/share/mise/shims" ]] && path=("$HOME/.local/share/mise/shims" $path)
