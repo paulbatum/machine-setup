@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Symlink each skill in ~/.agents/skills into agents that don't read that folder directly.
+# Runs on every apply, so new skills in the repo get linked. Only manages its own symlinks.
+set -euo pipefail
+
+src="$HOME/.agents/skills"
+[ -d "$src" ] || exit 0
+
+# Skills not to link on this machine.
+exclude=(
+{{- if not .isWsl }}
+  wsl-webgl-webgpu
+{{- end }}
+)
+
+link_into() {
+  local dest="$1"
+  mkdir -p "$dest"
+  # Drop our stale links: skill removed from the repo, or now excluded.
+  for link in "$dest"/*; do
+    [ -L "$link" ] || continue
+    target="$(readlink "$link")"
+    case "$target" in "$src"/*) ;; *) continue ;; esac
+    name="$(basename "$link")"
+    if [ ! -e "$link" ] || [[ " ${exclude[*]-} " == *" $name "* ]]; then
+      rm "$link"
+    fi
+  done
+  # Link every skill not excluded.
+  for skill in "$src"/*/; do
+    name="$(basename "$skill")"
+    [ -f "$skill/SKILL.md" ] || continue
+    [[ " ${exclude[*]-} " == *" $name "* ]] && continue
+    if [ -e "$dest/$name" ] && [ ! -L "$dest/$name" ]; then
+      echo "!! $dest/$name exists and is not a symlink; leaving it alone"
+      continue
+    fi
+    ln -sfn "$src/$name" "$dest/$name"
+  done
+}
+
+link_into "$HOME/.claude/skills"
