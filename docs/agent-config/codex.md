@@ -1,0 +1,20 @@
+# Codex
+
+Installed by OpenAI's standalone installer (`home/.chezmoiscripts/run_onchange_after_23-codex.sh`), not mise, and updated with `codex update`.
+
+## Preferred settings
+
+For `~/.codex/config.toml`. Anything not listed keeps Codex's default.
+
+| Setting | Value | What it does |
+|---|---|---|
+| `approvals_reviewer` | `"auto_review"` | An automatic reviewer handles approval requests instead of asking the user |
+
+## After updating
+
+Codex runs a background app-server daemon from its own copy of the binary, which can be left on the old version after an update. Compare `codex --version` with `appServerVersion` in `codex app-server daemon version`. If they differ: `codex app-server daemon stop`, `codex app-server daemon update --from-cli`, `codex app-server daemon start`. `codex doctor` checks the install, databases and update state.
+
+## Windows desktop app and WSL
+
+- Leave `CODEX_HOME` and `CODEX_CLI_PATH` unset. Sharing a Codex home between Windows and WSL (as the desktop docs suggest) has repeatedly corrupted Codex's SQLite state; WSL keeps its own `~/.codex` on the Linux filesystem.
+- The desktop app's WSL mode runs its own bundled Linux binary, not this CLI, so the two can be on different versions.
