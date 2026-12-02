@@ -4,11 +4,7 @@ Installed by OpenAI's standalone installer (`home/.chezmoiscripts/run_onchange_a
 
 ## Preferred settings
 
-For `~/.codex/config.toml`. Anything not listed keeps Codex's default.
-
-| Setting | Value | What it does |
-|---|---|---|
-| `approvals_reviewer` | `"auto_review"` | An automatic reviewer handles approval requests instead of asking the user |
+None yet: everything keeps Codex's defaults. Settings go in `~/.codex/config.toml`.
 
 ## After updating
 
