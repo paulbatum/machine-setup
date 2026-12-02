@@ -10,6 +10,7 @@ For `~/.codex/config.toml`. Anything not listed keeps Codex's default.
 |---|---|---|
 | `sandbox_mode` | `"workspace-write"` | Writes allowed inside the workspace only. Must be set explicitly for the network setting below to apply |
 | `sandbox_workspace_write.network_access` | `true` | Network access inside the sandbox |
+| `features.multi_agent_v2.hide_spawn_agent_metadata` | `false` | Lets Codex choose the model and reasoning effort for subagents instead of always cloning itself. Multi-agent v2 itself is selected per model by Codex's model catalogue, so it needs no enable flag |
 
 Check the result with `codex doctor`: its sandbox line should read `restricted fs + enabled network`.
 
