@@ -20,6 +20,10 @@
 # Remember where this repo lives so `chezmoi` commands use it.
 sourceDir = {{ .chezmoi.workingTree | quote }}
 
+[add]
+    # Refuse `chezmoi add` / `re-add` of files that look like they hold secrets.
+    secrets = "error"
+
 [data]
     name = {{ $name | quote }}
     email = {{ $email | quote }}

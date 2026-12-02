@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Use this repo's versioned git hooks (secret scanning on commit).
+set -euo pipefail
+git -C {{ .chezmoi.workingTree | quote }} config core.hooksPath .githooks
