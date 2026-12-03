@@ -8,6 +8,7 @@ Reproducible setup for this machine: a chezmoi source repo (`.chezmoiroot` → `
 - **apt packages:** edit `home/.chezmoiscripts/run_onchange_before_10-apt-packages.sh.tmpl`. Applying it needs sudo, which agent shells can't provide: tell the user to run `chezmoi apply` in their own terminal.
 - **Dotfiles:** edit the source under `home/` (`dot_` prefix for leading dots, `.tmpl` suffix for templates, `symlink_` for symlinks), then `chezmoi apply <target>`. Check templates with `chezmoi execute-template < <file>` and pending changes with `chezmoi diff`.
 - **Per-machine differences:** detect the fact in `home/.chezmoi.toml.tmpl` (existing: `isWsl`, `hasGpu`, `gpuNames`), run `chezmoi init` to regenerate config, then branch on it in templates.
+- **Naming WSL:** where WSL shows up as its own machine on a network (a Tailscale node, a hostname others see), name it after the Windows host plus `-wsl`, e.g. `paul-g14-wsl`.
 - **Setup scripts:** `home/.chezmoiscripts/`. `run_onchange_` re-runs when the script's content changes; `run_after_` runs on every apply, so keep those idempotent.
 - **Secrets:** never in this repo. Machine-local shell settings go in `~/.zshrc.local`. A gitleaks pre-commit hook (`.githooks/`) and chezmoi's `add.secrets = "error"` block likely secrets; do not bypass them without asking.
 - **Agent instructions:** `~/AGENTS.md` comes from `home/AGENTS.md.tmpl`; each harness's file (`home/dot_claude/CLAUDE.md`, etc.) points to it and holds that harness's model choices.

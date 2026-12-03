@@ -8,5 +8,7 @@ if ! command -v tailscale >/dev/null 2>&1; then
   curl -fsSL https://tailscale.com/install.sh | sh
 fi
 if ! tailscale status >/dev/null 2>&1; then
-  echo "!! Tailscale is not logged in. Run: sudo tailscale up --operator=$USER"
+  # A WSL node is named after its Windows host plus -wsl (see AGENTS.md).
+  name=$(cd /mnt/c 2>/dev/null && hostname.exe | tr -d '\r' | tr 'A-Z_' 'a-z-')-wsl
+  echo "!! Tailscale is not logged in. Run: sudo tailscale up --operator=$USER --hostname=$name"
 fi
