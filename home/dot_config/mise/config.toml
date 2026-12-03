@@ -10,5 +10,6 @@ starship = "latest"
 vercel = "latest"
 gitleaks = "latest"
 agy = "latest"
+agent-browser = "latest"
 
 # Python itself is managed by uv (`uv python install`, `uv run`), not mise.
