@@ -1,0 +1,24 @@
+{{- if (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+#!/usr/bin/env bash
+# WSL only. sshd on port 2222, keys only, so Windows SSH clients (the Herdr app)
+# reach this distro at localhost:2222 through WSL's localhost forwarding.
+# Authorized keys are machine-local: add them to ~/.ssh/authorized_keys by hand.
+set -euo pipefail
+
+desired='Port 2222
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+'
+conf=/etc/ssh/sshd_config.d/50-wsl.conf
+
+if [ "$(cat "$conf" 2>/dev/null)" != "$(printf '%s' "$desired")" ]; then
+  echo "==> Writing $conf"
+  printf '%s' "$desired" | sudo tee "$conf" >/dev/null
+fi
+if [ -d /run/systemd/system ]; then
+  sudo systemctl daemon-reload
+  # Ubuntu starts sshd from ssh.socket, whose port comes from the config above.
+  sudo systemctl enable ssh.socket
+  sudo systemctl restart ssh.socket
+fi
+{{- end }}
