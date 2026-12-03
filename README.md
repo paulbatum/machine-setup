@@ -16,7 +16,7 @@ It asks for your sudo password, your git name and email (kept in `~/.config/chez
 
 Then ask an agent to apply the agent tool settings in `docs/agent-config/`. They are applied by hand with your approval, not by chezmoi.
 
-To reach WSL from the Herdr app on Windows (sshd on `localhost:2222` is set up by chezmoi): make a Windows SSH key (`ssh-keygen -t ed25519`), append its `.pub` to `~/.ssh/authorized_keys` in WSL, add a `Host wsl` entry (`HostName localhost`, `Port 2222`, `User <you>`) to the Windows `~/.ssh/config`, then add `wsl` under Settings → Machines in the app. WSL must be running.
+To reach WSL from the Herdr or Rex apps on Windows (sshd on `localhost:2222` is set up by chezmoi): make a Windows SSH key (`ssh-keygen -t ed25519`), append its `.pub` to `~/.ssh/authorized_keys` in WSL, and add a `Host wsl` entry (`HostName localhost`, `Port 2222`, `User <you>`) to the Windows `~/.ssh/config`. Then, for Herdr, add `wsl` under Settings → Machines; for Rex, run `rex hosts add wsl ssh://wsl` in a Windows terminal. WSL must be running.
 
 To re-apply after changing this repo: `chezmoi apply`.
 
