@@ -1,0 +1,3 @@
+# Every zsh, including non-interactive ones such as `ssh host cmd` (how the Herdr
+# app reaches hc): put ~/.local/bin on PATH. Interactive setup stays in ~/.zshrc.
+[[ -d "$HOME/.local/bin" ]] && path=("$HOME/.local/bin" $path)
