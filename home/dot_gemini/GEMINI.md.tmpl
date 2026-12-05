@@ -1,0 +1,5 @@
+{{ includeTemplate "../AGENTS.md.tmpl" . }}
+
+## Antigravity (agy)
+
+- Always run `agent-browser` commands with `BypassSandbox: true` directly rather than trying the sandbox first — the sandbox's per-command PID namespace kills the browser daemon between calls and blocks its socket directory.
