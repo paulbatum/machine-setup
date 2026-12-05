@@ -6,6 +6,7 @@
   (printf "read_file(%s/.local/share/mise)" .chezmoi.homeDir)
   (printf "read_file(%s/.local/bin)" .chezmoi.homeDir)
   (printf "read_file(%s/.config/mise)" .chezmoi.homeDir)
+  (printf "read_file(%s/.config/gh)" .chezmoi.homeDir)
 -}}
 {{- $perms := get $s "permissions" | default dict -}}
 {{- $allow := get $perms "allow" | default list -}}
