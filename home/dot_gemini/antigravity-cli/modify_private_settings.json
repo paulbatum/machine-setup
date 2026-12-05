@@ -1,5 +1,5 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- /* agy rewrites this file itself, so only merge sandbox mounts and network reads into permissions.allow and keep everything else. */ -}}
+{{- /* agy rewrites this file itself, so only merge sandbox mounts, network reads and sandboxAllowNetwork and keep everything else. */ -}}
 {{- $s := dict -}}
 {{- if .chezmoi.stdin | trim -}}{{- $s = .chezmoi.stdin | fromJson -}}{{- end -}}
 {{- $want := list
@@ -12,4 +12,5 @@
 {{- $perms := get $s "permissions" | default dict -}}
 {{- $allow := get $perms "allow" | default list -}}
 {{- $s = setValueAtPath "permissions.allow" (concat $allow $want | uniq) $s -}}
+{{- $s = set $s "sandboxAllowNetwork" true -}}
 {{- toPrettyJson "  " $s -}}
