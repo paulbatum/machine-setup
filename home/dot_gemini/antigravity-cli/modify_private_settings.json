@@ -1,0 +1,13 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* agy rewrites this file itself, so only merge sandbox mounts into permissions.allow and keep everything else. */ -}}
+{{- $s := dict -}}
+{{- if .chezmoi.stdin | trim -}}{{- $s = .chezmoi.stdin | fromJson -}}{{- end -}}
+{{- $want := list
+  (printf "read_file(%s/.local/share/mise)" .chezmoi.homeDir)
+  (printf "read_file(%s/.local/bin)" .chezmoi.homeDir)
+  (printf "read_file(%s/.config/mise)" .chezmoi.homeDir)
+-}}
+{{- $perms := get $s "permissions" | default dict -}}
+{{- $allow := get $perms "allow" | default list -}}
+{{- $s = setValueAtPath "permissions.allow" (concat $allow $want | uniq) $s -}}
+{{- toPrettyJson "  " $s -}}
