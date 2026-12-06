@@ -12,3 +12,5 @@ Preferred settings for `~/.claude/settings.json` (user scope). Anything not list
 | `respondToBashCommands` | `false` | `!` commands in the prompt run without Claude replying to them |
 
 Instructions (`~/.claude/CLAUDE.md`) are not covered here: chezmoi manages them from `home/dot_claude/CLAUDE.md`.
+
+The `SessionStart` hook that runs `rex __internal session-start` belongs to Rex: `home/.chezmoiscripts/run_after_65-rex-skill.sh` keeps it current with `rex skill setup`. Leave it in place; it gives sessions their Rex context and lets Rex resume Claude Code after a server restart.

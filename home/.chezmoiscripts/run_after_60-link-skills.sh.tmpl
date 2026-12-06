@@ -6,8 +6,9 @@ set -euo pipefail
 src="$HOME/.agents/skills"
 [ -d "$src" ] || exit 0
 
-# Skills not to link on this machine.
+# Skills not to link on this machine. rex: `rex skill setup` (run_after_65) writes its own copy.
 exclude=(
+  rex
 {{- if not .isWsl }}
   wsl-webgl-webgpu
 {{- end }}

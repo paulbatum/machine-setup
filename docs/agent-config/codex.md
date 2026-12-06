@@ -18,6 +18,10 @@ Check the result with `codex doctor`: its sandbox line should read `restricted f
 
 Codex runs a background app-server daemon from its own copy of the binary, which can be left on the old version after an update. Compare `codex --version` with `appServerVersion` in `codex app-server daemon version`. If they differ: `codex app-server daemon stop`, `codex app-server daemon update --from-cli`, `codex app-server daemon start`. `codex doctor` checks the install, databases and update state.
 
+## Rex hook
+
+`~/.codex/hooks.json` holds Rex's session-start hook, kept current by `rex skill setup` (`home/.chezmoiscripts/run_after_65-rex-skill.sh`). Codex skips a new or changed hook until it is approved once with `/hooks` in Codex.
+
 ## Windows desktop app and WSL
 
 - Leave `CODEX_HOME` and `CODEX_CLI_PATH` unset. Sharing a Codex home between Windows and WSL (as the desktop docs suggest) has repeatedly corrupted Codex's SQLite state; WSL keeps its own `~/.codex` on the Linux filesystem.
