@@ -5,6 +5,12 @@ set -euo pipefail
 export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
 command -v gh >/dev/null 2>&1 || exit 0
 
+# gh logged in by a token from the environment (boat, CI, codespaces): whatever set it
+# owns it, so gh can't add scopes to it. Git uses it over HTTPS instead.
+if [ -n "${GH_TOKEN:-}${GITHUB_TOKEN:-}" ]; then
+  exit 0
+fi
+
 if gh auth status -h github.com >/dev/null 2>&1; then
   gh auth status -h github.com 2>&1 | grep -q "admin:public_key" && exit 0
   action=(gh auth refresh -h github.com -s admin:public_key)
