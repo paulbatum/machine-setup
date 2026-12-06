@@ -65,5 +65,8 @@ fi
 [[ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && \
   source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
+# --- boat sandboxes: boat loads its secrets and credentials from ~/.bashrc only ---
+[[ -r /run/ascii-secrets/env.sh ]] && source /run/ascii-secrets/env.sh
+
 # --- Machine-local, not in the repo (secrets, one-off tweaks) ---
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"

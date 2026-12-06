@@ -33,7 +33,7 @@ To re-apply after changing this repo: `chezmoi apply`.
 
 - **Add a CLI tool:** `mise use -g <tool>@latest`, then `chezmoi re-add` and commit.
 - **Add an apt package:** edit `home/.chezmoiscripts/run_onchange_before_10-apt-packages.sh.tmpl`, then `chezmoi apply`.
-- **Change a dotfile:** `chezmoi edit ~/.bashrc` (or edit in `home/` directly), then `chezmoi apply`.
+- **Change a dotfile:** `chezmoi edit ~/.zshrc` (or edit in `home/` directly), then `chezmoi apply`.
 - **See pending changes:** `chezmoi diff`.
 - **Machine-local shell bits** (secrets, one-offs): put them in `~/.zshrc.local`, which is not in the repo.
 - **Skills:** `~/.agents/skills` is the `paulbatum/skills` repo, including vendored third-party skills. Update those with `npx skills update -g` (the CLI's lock file is symlinked into that repo), then review and commit there.
