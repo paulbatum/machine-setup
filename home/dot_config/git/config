@@ -1,3 +1,5 @@
+# Git reads this before ~/.gitconfig, which is left to each machine and to tools
+# that run `git config --global` (boat writes its own there).
 [user]
 	name = Paul Batum
 	email = paul.batum@gmail.com
