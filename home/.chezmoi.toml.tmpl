@@ -19,6 +19,8 @@
 {{- end -}}
 # Remember where this repo lives so `chezmoi` commands use it.
 sourceDir = {{ .chezmoi.workingTree | quote }}
+# Same file modes whichever shell runs chezmoi (Ubuntu shells default to 002).
+umask = 0o022
 
 [add]
     # Refuse `chezmoi add` / `re-add` of files that look like they hold secrets.
