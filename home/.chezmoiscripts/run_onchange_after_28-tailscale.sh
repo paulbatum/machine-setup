@@ -9,6 +9,9 @@ if ! command -v tailscale >/dev/null 2>&1; then
 fi
 if ! tailscale status >/dev/null 2>&1; then
   # A WSL node is named after its Windows host plus -wsl (see AGENTS.md).
-  name=$(cd /mnt/c 2>/dev/null && hostname.exe | tr -d '\r' | tr 'A-Z_' 'a-z-')-wsl
-  echo "!! Tailscale is not logged in. Run: sudo tailscale up --operator=$USER --hostname=$name"
+  hostname_flag=""
+  if [ -d /mnt/c ] && command -v hostname.exe >/dev/null 2>&1; then
+    hostname_flag=" --hostname=$(cd /mnt/c && hostname.exe | tr -d '\r' | tr 'A-Z_' 'a-z-')-wsl"
+  fi
+  echo "!! Tailscale is not logged in. Run: sudo tailscale up --operator=$USER$hostname_flag"
 fi
