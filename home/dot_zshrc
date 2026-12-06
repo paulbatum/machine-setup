@@ -40,6 +40,24 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'  # case-insensitive
 command -v mise >/dev/null && eval "$(mise activate zsh)"
 command -v starship >/dev/null && eval "$(starship init zsh)"
 
+# boat (installed by a chezmoi script): wrap the CLI so `boat new|start|fork` and
+# `boat prompt` export the current boat and conversation to this shell.
+if [[ -x "$HOME/.ascii/bin/boat" ]]; then
+  boat() {
+    local id_file=$(mktemp) convo_file=$(mktemp) rc
+    BOAT_CURRENT_ID_FILE=$id_file BOAT_CURRENT_CONVO_FILE=$convo_file command "$HOME/.ascii/bin/boat" "$@"
+    rc=$?
+    if (( rc == 0 )); then
+      case ${1-} in
+        new|start|fork) [[ -s $id_file ]] && export BOAT_CURRENT_ID=$(tr -d '[:space:]' < "$id_file") ;;
+        prompt) [[ -s $convo_file ]] && IFS= read -r BOAT_CURRENT_CONVO < "$convo_file" && export BOAT_CURRENT_CONVO ;;
+      esac
+    fi
+    rm -f "$id_file" "$convo_file"
+    return $rc
+  }
+fi
+
 # --- Plugins (apt: zsh-autosuggestions, zsh-syntax-highlighting) ---
 [[ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && \
   source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
