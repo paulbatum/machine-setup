@@ -5,8 +5,13 @@
 {{- $isWsl := .chezmoi.kernel.osrelease | lower | contains "microsoft" -}}
 {{- $gpus := list -}}
 {{- $hasGpu := false -}}
-{{- if and $isWsl (lookPath "powershell.exe") -}}
-{{-   $out := output "powershell.exe" "-NoProfile" "-Command" "(Get-CimInstance Win32_VideoController).Name" | replace "\r" "" | trim -}}
+{{- /* Shells started by systemd (Rex, hc) lack WSL's Windows PATH entries. */ -}}
+{{- $ps := lookPath "powershell.exe" -}}
+{{- if and $isWsl (not $ps) (stat "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe") -}}
+{{-   $ps = "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe" -}}
+{{- end -}}
+{{- if and $isWsl $ps -}}
+{{-   $out := output $ps "-NoProfile" "-Command" "(Get-CimInstance Win32_VideoController).Name" | replace "\r" "" | trim -}}
 {{-   range splitList "\n" $out -}}
 {{-     $n := trim . -}}
 {{-     if and $n (not (contains "Microsoft Basic" $n)) -}}
