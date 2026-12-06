@@ -1,3 +1,6 @@
+[user]
+	name = Paul Batum
+	email = paul.batum@gmail.com
 [init]
 	defaultBranch = main
 [pull]
@@ -10,6 +13,3 @@
 [credential "https://gist.github.com"]
 	helper =
 	helper = !gh auth git-credential
-# Name and email live here, outside the repo: see run_after_21-git-identity.sh.
-[include]
-	path = ~/.gitconfig.local

@@ -12,7 +12,7 @@ On a fresh Ubuntu install (WSL or a VM), run:
 git clone https://github.com/paulbatum/machine-setup ~/vibes/machine-setup && ~/vibes/machine-setup/bootstrap.sh
 ```
 
-`bootstrap.sh` installs chezmoi and applies this repo. It asks only for your sudo password (where sudo needs one) and, from a terminal, a GitHub approval in the browser. Steps it can't do itself are printed as `!!` lines: set your git name and email in `~/.gitconfig.local` (not in this repo), `boat login`, Tailscale login. Then open a new terminal.
+`bootstrap.sh` installs chezmoi and applies this repo. It asks only for your sudo password (where sudo needs one) and, from a terminal, a GitHub approval in the browser. Steps it can't do itself are printed as `!!` lines: `boat login`, Tailscale login. Then open a new terminal.
 
 Then ask an agent to apply the agent tool settings in `docs/agent-config/`. They are applied by hand with your approval, not by chezmoi.
 
