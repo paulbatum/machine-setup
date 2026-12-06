@@ -1,6 +1,3 @@
-{{- $name := promptStringOnce . "name" "Git user.name" -}}
-{{- $email := promptStringOnce . "email" "Git user.email" -}}
-
 {{- /* ---- Machine facts (detected; re-run `chezmoi init` to refresh) ---- */ -}}
 {{- $isWsl := .chezmoi.kernel.osrelease | lower | contains "microsoft" -}}
 {{- $gpus := list -}}
@@ -19,8 +16,6 @@
 {{-     end -}}
 {{-   end -}}
 {{-   $hasGpu = gt (len $gpus) 0 -}}
-{{- else -}}
-{{-   $hasGpu = promptBoolOnce . "hasGpu" "Does this machine have a usable GPU for 3D/browser work" -}}
 {{- end -}}
 # Remember where this repo lives so `chezmoi` commands use it.
 sourceDir = {{ .chezmoi.workingTree | quote }}
@@ -32,8 +27,6 @@ umask = 0o022
     secrets = "error"
 
 [data]
-    name = {{ $name | quote }}
-    email = {{ $email | quote }}
     isWsl = {{ $isWsl }}
     hasGpu = {{ $hasGpu }}
     gpuNames = {{ $gpus | join ", " | quote }}

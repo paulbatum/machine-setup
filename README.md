@@ -6,13 +6,13 @@ Reproducible dev environment for WSL (Ubuntu), managed with
 
 ## New machine
 
-On a fresh Ubuntu WSL install, run:
+On a fresh Ubuntu install (WSL or a VM), run:
 
 ```bash
-sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin" init --apply --source "$HOME/vibes/machine-setup" paulbatum/machine-setup
+git clone https://github.com/paulbatum/machine-setup ~/vibes/machine-setup && ~/vibes/machine-setup/bootstrap.sh
 ```
 
-It asks for your sudo password, your git name and email (kept in `~/.config/chezmoi/chezmoi.toml`, not in this repo), and a GitHub approval in the browser. Then open a new terminal.
+`bootstrap.sh` installs chezmoi and applies this repo. It asks only for your sudo password (where sudo needs one) and, from a terminal, a GitHub approval in the browser. Steps it can't do itself are printed as `!!` lines: set your git name and email in `~/.gitconfig.local` (not in this repo), `boat login`, Tailscale login. Then open a new terminal.
 
 Then ask an agent to apply the agent tool settings in `docs/agent-config/`. They are applied by hand with your approval, not by chezmoi.
 
@@ -26,6 +26,7 @@ To re-apply after changing this repo: `chezmoi apply`.
 |---|---|
 | `home/` | chezmoi source dir (`.chezmoiroot`) — mirrors `~` |
 | `home/dot_config/mise/config.toml` | Global tools: node, pnpm, uv, gh, … |
+| `bootstrap.sh` | Installs chezmoi and applies; the new-machine entry point |
 | `home/.chezmoiscripts/` | Install scripts; `run_onchange_` ones re-run when their content changes |
 
 ## Day to day
