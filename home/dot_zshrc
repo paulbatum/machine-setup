@@ -4,6 +4,17 @@
 typeset -U path  # dedupe
 path=("$HOME/.local/bin" $path)
 [[ -d "$HOME/bin" ]] && path=("$HOME/bin" $path)
+# WSL shells started by systemd (Rex, hc) miss the Windows PATH entries WSL's
+# init appends, so add the standard Windows system folders when none are present.
+if [[ -d /mnt/c/Windows/System32 && -z ${(M)path:#/mnt/c/*} ]]; then
+  path+=(
+    /mnt/c/Windows/System32
+    /mnt/c/Windows
+    /mnt/c/Windows/System32/Wbem
+    /mnt/c/Windows/System32/WindowsPowerShell/v1.0
+    /mnt/c/Windows/System32/OpenSSH
+  )
+fi
 
 # --- History ---
 HISTFILE="$HOME/.zsh_history"
