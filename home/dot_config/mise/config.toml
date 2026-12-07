@@ -12,5 +12,6 @@ gitleaks = "latest"
 agy = "latest"
 "npm:agent-browser" = "latest"
 rust = "stable"
+flyctl = "latest"
 
 # Python itself is managed by uv (`uv python install`, `uv run`), not mise.
