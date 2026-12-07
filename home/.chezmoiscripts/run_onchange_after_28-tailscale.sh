@@ -13,5 +13,6 @@ if ! tailscale status >/dev/null 2>&1; then
   if [ -d /mnt/c ] && command -v hostname.exe >/dev/null 2>&1; then
     hostname_flag=" --hostname=$(cd /mnt/c && hostname.exe | tr -d '\r' | tr 'A-Z_' 'a-z-')-wsl"
   fi
-  echo "!! Tailscale is not logged in. Run: sudo tailscale up --operator=$USER$hostname_flag"
+  user="${USER:-$(id -un)}"
+  echo "!! Tailscale is not logged in. Run: sudo tailscale up --operator=$user$hostname_flag"
 fi

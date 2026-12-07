@@ -8,5 +8,9 @@ if ! dpkg-query -W -f='${Status}' rex 2>/dev/null | grep -q "ok installed" \
    || ! rex version >/dev/null 2>&1; then
   echo "==> Installing Rex"
   curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh
-  rex server install
+  if [ -d /run/systemd/system ]; then
+    rex server install
+  else
+    echo "!! systemd is not running; start Rex manually with: rex server start"
+  fi
 fi
