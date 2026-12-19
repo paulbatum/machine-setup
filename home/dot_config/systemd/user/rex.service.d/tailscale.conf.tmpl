@@ -1,0 +1,8 @@
+{{- $node := .chezmoi.hostname | lower | replace "_" "-" -}}
+{{- if .isWsl }}{{ $node = printf "%s-wsl" $node }}{{ end -}}
+# Serve Rex over the tailnet (as its own node, named after this machine plus -rex)
+# every time the server starts. `rex server tailscale on` only lasts until the
+# server restarts.
+[Service]
+ExecStart=
+ExecStart=/usr/bin/rex server run --log-format text --tailscale --tailscale-hostname {{ $node }}-rex
