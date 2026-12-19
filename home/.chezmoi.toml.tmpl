@@ -17,6 +17,11 @@
 {{-   end -}}
 {{-   $hasGpu = gt (len $gpus) 0 -}}
 {{- end -}}
+{{- /* With several GPUs, WSL's OpenGL may pick the integrated one: name the NVIDIA card for it. Empty when there's no choice to make. */ -}}
+{{- $glAdapter := "" -}}
+{{- if and (gt (len $gpus) 1) (contains "NVIDIA" ($gpus | join ", ")) -}}
+{{-   $glAdapter = "NVIDIA" -}}
+{{- end -}}
 # Remember where this repo lives so `chezmoi` commands use it.
 sourceDir = {{ .chezmoi.workingTree | quote }}
 # Same file modes whichever shell runs chezmoi (Ubuntu shells default to 002).
@@ -30,3 +35,4 @@ umask = 0o022
     isWsl = {{ $isWsl }}
     hasGpu = {{ $hasGpu }}
     gpuNames = {{ $gpus | join ", " | quote }}
+    glAdapter = {{ $glAdapter | quote }}

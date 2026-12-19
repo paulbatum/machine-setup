@@ -43,7 +43,7 @@ I always want to be using uv and pnpm, but you might be asked to work on project
 - Use `agent-browser` throughout browser verification. Do not switch to another browser tool or discover or configure CDP ports merely to connect that tool. See the skill for more info.
 - Text-only UI edits do not require browser or visual verification unless the task concerns layout, overflow, formatting, interaction, or I request a visual check.
 {{- if and .isWsl .hasGpu }}
-- This machine has a GPU ({{ .gpuNames }}). For WebGL, WebGPU or three.js pages, follow the `wsl-webgl-webgpu` skill so pages render on the GPU rather than SwiftShader.
+- This machine has a GPU ({{ .gpuNames }}). For WebGL, WebGPU or three.js pages, follow the `wsl-webgl-webgpu` skill so pages render on the GPU rather than the CPU.{{ if .glAdapter }} It has more than one GPU: set `MESA_D3D12_DEFAULT_ADAPTER_NAME={{ .glAdapter }}` where the skill says to name the adapter.{{ end }}
 {{- else if not .hasGpu }}
 - This machine has no usable GPU, so 3D pages render on SwiftShader (CPU). Limit 3D browser checks to static ones: the page loads, shaders compile, a frame renders. Do not attempt gameplay, animation or performance verification here; tell me when a task needs it.
 {{- end }}
