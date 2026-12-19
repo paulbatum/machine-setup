@@ -17,3 +17,11 @@ if ! dpkg-query -W -f='${Status}' rex 2>/dev/null | grep -q "ok installed" \
     echo "!! No supported service manager found; start Rex manually with: rex server start"
   fi
 fi
+
+# `rex server install` enables only rex.socket, which starts the server on the first local
+# connection. Start it at boot too, so other devices can reach it over the tailnet.
+# Only enables: starting or restarting here could end running sessions.
+if [ -d /run/systemd/system ] && ! systemctl --user is-enabled --quiet rex.service; then
+  echo "==> Starting Rex at boot"
+  systemctl --user enable rex.service
+fi
