@@ -14,7 +14,7 @@ tmp="$(mktemp -d "${dir}.clone.XXXXXX")"
 trap 'rm -rf "$tmp"' EXIT
 
 # SSH where this machine's key is on GitHub; otherwise HTTPS through gh's login
-# (e.g. a boat sandbox, whose GitHub token can't register SSH keys).
+# (e.g. a sandbox whose GitHub token can't register SSH keys).
 if git clone -q git@github.com:paulbatum/skills.git "$tmp/repo" 2>/dev/null \
    || git clone -q https://github.com/paulbatum/skills.git "$tmp/repo" 2>/dev/null; then
   mkdir -p "$dir"

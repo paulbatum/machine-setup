@@ -5,7 +5,7 @@ set -euo pipefail
 export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
 command -v gh >/dev/null 2>&1 || exit 0
 
-# gh logged in by a token from the environment (boat, CI, codespaces): whatever set it
+# gh logged in by a token from the environment (CI, codespaces): whatever set it
 # owns it, so gh can't add scopes to it. Git uses it over HTTPS instead.
 if [ -n "${GH_TOKEN:-}${GITHUB_TOKEN:-}" ]; then
   exit 0
