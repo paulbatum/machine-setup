@@ -8,7 +8,9 @@ For `~/.codex/config.toml`. Anything not listed keeps Codex's default.
 
 | Setting | Value | What it does |
 |---|---|---|
-| `sandbox_mode` | `"workspace-write"` | Edits allowed in the project and `/tmp` without asking; elsewhere needs approval. The default in an untrusted folder is `read-only`. Must be set explicitly for the network setting below to apply |
+| `sandbox_mode` | `"workspace-write"` | Edits allowed in the project and `/tmp` without asking; elsewhere needs approval, and so does `.git`, which stays read-only, so every commit is an approval request. The default in an untrusted folder is `read-only`. Must be set explicitly for the network setting below to apply |
+| `approval_policy` | `"on-request"` | Codex asks for approval when a command needs to run outside the sandbox |
+| `approvals_reviewer` | `"auto_review"` | An automatic reviewer handles those approval requests instead of asking the user |
 | `sandbox_workspace_write.network_access` | `true` | Network access inside the sandbox |
 | `features.multi_agent_v2.hide_spawn_agent_metadata` | `false` | Lets Codex choose the model and reasoning effort for subagents instead of always cloning itself. Multi-agent v2 itself is selected per model by Codex's model catalogue, so it needs no enable flag |
 
