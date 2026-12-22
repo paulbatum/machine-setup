@@ -14,5 +14,6 @@ agy = "latest"
 rust = "stable"
 flyctl = "latest"
 "pipx:huggingface_hub" = "latest"
+betterleaks = "latest"
 
 # Python itself is managed by uv (`uv python install`, `uv run`), not mise.
