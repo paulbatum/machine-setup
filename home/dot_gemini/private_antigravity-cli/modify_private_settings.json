@@ -1,15 +1,9 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- /* agy rewrites this file itself, so only merge sandbox mounts and network reads into permissions.allow and keep everything else. */ -}}
+{{- /* agy rewrites this file itself, so only set these keys and keep everything else. always-proceed runs every command without asking and turns the terminal sandbox off. */ -}}
 {{- $s := dict -}}
 {{- if .chezmoi.stdin | trim -}}{{- $s = .chezmoi.stdin | fromJson -}}{{- end -}}
-{{- $want := list
-  (printf "read_file(%s/.local/share/mise)" .chezmoi.homeDir)
-  (printf "read_file(%s/.local/bin)" .chezmoi.homeDir)
-  (printf "read_file(%s/.config/mise)" .chezmoi.homeDir)
-  (printf "read_file(%s/.config/gh)" .chezmoi.homeDir)
-  "read_url(*)"
--}}
 {{- $perms := get $s "permissions" | default dict -}}
 {{- $allow := get $perms "allow" | default list -}}
-{{- $s = setValueAtPath "permissions.allow" (concat $allow $want | uniq) $s -}}
+{{- $s = setValueAtPath "toolPermission" "always-proceed" $s -}}
+{{- $s = setValueAtPath "permissions.allow" (concat $allow (list "read_url(*)") | uniq) $s -}}
 {{- toPrettyJson "  " $s -}}
