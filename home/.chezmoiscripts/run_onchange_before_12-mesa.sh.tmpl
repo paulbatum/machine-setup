@@ -1,0 +1,27 @@
+{{- if (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+#!/usr/bin/env bash
+# WSL only. Mesa 26.2.0 to 26.2.5 deadlock in the D3D12 driver, which provides WebGL here: allocating a buffer slab frees
+# retired buffers while holding the slab lock, and freeing one takes the same lock. Chrome's GPU process then hangs and the
+# page never draws. Fixed in 26.2.6. The pin refuses only the broken versions, so a fixed one installs as usual.
+set -euo pipefail
+
+bad='^26\.2\.[0-5]-'
+pin="Package: src:mesa
+Pin: version /$bad/
+Pin-Priority: -1"
+file=/etc/apt/preferences.d/mesa-d3d12-deadlock
+
+if [ "$(cat "$file" 2>/dev/null)" != "$pin" ]; then
+  echo "==> Pinning Mesa away from the versions that deadlock"
+  printf '%s\n' "$pin" | sudo tee "$file" >/dev/null
+fi
+
+# apt offers no candidate while a refused version is installed, so name the newest good one.
+mapfile -t installed < <(dpkg-query -W -f '${db:Status-Abbrev}|${source:Package}|${Package}|${Version}\n' | bad="$bad" awk -F'|' '$1 ~ /^ii/ && $2 == "mesa" && $4 ~ ENVIRON["bad"] { print $3 }')
+if [ "${#installed[@]}" -gt 0 ]; then
+  good=$(apt-cache madison mesa-libgallium | bad="$bad" awk -F' *[|] *' '$2 !~ ENVIRON["bad"] { print $2; exit }')
+  [ -n "$good" ] || { echo "No Mesa without the deadlock is available from apt" >&2; exit 1; }
+  echo "==> Moving Mesa to $good"
+  sudo apt-get install -y --allow-downgrades "${installed[@]/%/=$good}"
+fi
+{{- end }}
